@@ -1,0 +1,807 @@
+{
+    "blockly": false,
+    "blockly_xml": "<xml></xml>",
+    "category": "Jamf Incident Response",
+    "coa": {
+        "data": {
+            "description": "Accepts usernames from the event, finds the affected Jamf devices and posts the full list as a note. A single analyst approval covers the whole batch; if more devices are found than the batch limit (25 by default), the run stops with a note instead. On approval, each device is added to a quarantine group, locked and sent a blank push, and a final note reports the actual result of every action. Devices are never wiped.",
+            "edges": [
+                {
+                    "id": "port_0_to_port_2",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "2",
+                    "targetPort": "2_in"
+                },
+                {
+                    "id": "port_2_to_port_3",
+                    "sourceNode": "2",
+                    "sourcePort": "2_out",
+                    "targetNode": "3",
+                    "targetPort": "3_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_3_if",
+                            "index": 0
+                        }
+                    ],
+                    "id": "port_3_to_port_5",
+                    "sourceNode": "3",
+                    "sourcePort": "3_out",
+                    "targetNode": "5",
+                    "targetPort": "5_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_3_else",
+                            "index": 1
+                        }
+                    ],
+                    "id": "port_3_to_port_4",
+                    "sourceNode": "3",
+                    "sourcePort": "3_out",
+                    "targetNode": "4",
+                    "targetPort": "4_in"
+                },
+                {
+                    "id": "port_4_to_port_1",
+                    "sourceNode": "4",
+                    "sourcePort": "4_out",
+                    "targetNode": "1",
+                    "targetPort": "1_in"
+                },
+                {
+                    "id": "port_5_to_port_6",
+                    "sourceNode": "5",
+                    "sourcePort": "5_out",
+                    "targetNode": "6",
+                    "targetPort": "6_in"
+                },
+                {
+                    "id": "port_6_to_port_9",
+                    "sourceNode": "6",
+                    "sourcePort": "6_out",
+                    "targetNode": "9",
+                    "targetPort": "9_in"
+                },
+                {
+                    "id": "port_6_to_port_8",
+                    "sourceNode": "6",
+                    "sourcePort": "6_out",
+                    "targetNode": "8",
+                    "targetPort": "8_in"
+                },
+                {
+                    "id": "port_8_to_port_1",
+                    "sourceNode": "8",
+                    "sourcePort": "8_out",
+                    "targetNode": "1",
+                    "targetPort": "1_in"
+                },
+                {
+                    "id": "port_9_to_port_10",
+                    "sourceNode": "9",
+                    "sourcePort": "9_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_10_if",
+                            "index": 0
+                        }
+                    ],
+                    "id": "port_10_to_port_12",
+                    "sourceNode": "10",
+                    "sourcePort": "10_out",
+                    "targetNode": "12",
+                    "targetPort": "12_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_10_else",
+                            "index": 1
+                        }
+                    ],
+                    "id": "port_10_to_port_11",
+                    "sourceNode": "10",
+                    "sourcePort": "10_out",
+                    "targetNode": "11",
+                    "targetPort": "11_in"
+                },
+                {
+                    "id": "port_11_to_port_1",
+                    "sourceNode": "11",
+                    "sourcePort": "11_out",
+                    "targetNode": "1",
+                    "targetPort": "1_in"
+                },
+                {
+                    "id": "port_12_to_port_13",
+                    "sourceNode": "12",
+                    "sourcePort": "12_out",
+                    "targetNode": "13",
+                    "targetPort": "13_in"
+                },
+                {
+                    "id": "port_13_to_port_14",
+                    "sourceNode": "13",
+                    "sourcePort": "13_out",
+                    "targetNode": "14",
+                    "targetPort": "14_in"
+                },
+                {
+                    "id": "port_14_to_port_15",
+                    "sourceNode": "14",
+                    "sourcePort": "14_out",
+                    "targetNode": "15",
+                    "targetPort": "15_in"
+                },
+                {
+                    "id": "port_15_to_port_1",
+                    "sourceNode": "15",
+                    "sourcePort": "15_out",
+                    "targetNode": "1",
+                    "targetPort": "1_in"
+                }
+            ],
+            "hash": "3f71b61f652453212c5ecc057d696f0e90eb2156",
+            "nodes": {
+                "0": {
+                    "data": {
+                        "advanced": {
+                            "join": []
+                        },
+                        "functionName": "on_start",
+                        "id": "0",
+                        "type": "start"
+                    },
+                    "errors": {},
+                    "id": "0",
+                    "type": "start",
+                    "warnings": {},
+                    "x": 1430,
+                    "y": 199.99999999999994
+                },
+                "1": {
+                    "data": {
+                        "advanced": {
+                            "join": []
+                        },
+                        "functionName": "on_finish",
+                        "id": "1",
+                        "type": "end"
+                    },
+                    "errors": {},
+                    "id": "1",
+                    "type": "end",
+                    "warnings": {},
+                    "x": 1430,
+                    "y": 2148
+                },
+                "10": {
+                    "data": {
+                        "advanced": {
+                            "customName": "is quarantine approved",
+                            "customNameId": 0,
+                            "description": "Quarantines the devices only if the analyst answered Yes.",
+                            "join": [],
+                            "note": "Quarantines the devices only if the analyst answered Yes."
+                        },
+                        "conditions": [
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_10_0",
+                                        "op": "==",
+                                        "param": "approve_bulk_quarantine:action_result.summary.responses.0",
+                                        "value": "Yes"
+                                    }
+                                ],
+                                "conditionIndex": 0,
+                                "conditionKey": "condition_key_10_if",
+                                "customName": "approved",
+                                "logic": "and",
+                                "type": "if"
+                            },
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_10_else",
+                                        "op": "==",
+                                        "param": "",
+                                        "value": ""
+                                    }
+                                ],
+                                "conditionIndex": 1,
+                                "conditionKey": "condition_key_10_else",
+                                "customName": "not approved",
+                                "logic": "and",
+                                "type": "else"
+                            }
+                        ],
+                        "functionId": 10,
+                        "functionName": "is_quarantine_approved",
+                        "id": "10",
+                        "type": "decision"
+                    },
+                    "errors": {},
+                    "id": "10",
+                    "type": "decision",
+                    "warnings": {},
+                    "x": 1830,
+                    "y": 1264
+                },
+                "11": {
+                    "data": {
+                        "advanced": {
+                            "customName": "note not approved",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds a note that the bulk quarantine was not approved or the prompt timed out.",
+                            "join": [],
+                            "note": "This block uses custom code. Adds a note that the bulk quarantine was not approved or the prompt timed out."
+                        },
+                        "functionId": 11,
+                        "functionName": "note_not_approved",
+                        "id": "11",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "11",
+                    "type": "code",
+                    "userCode": "\n    phantom.add_note(\n          container=container,\n          title=\"IdP breach - bulk quarantine NOT approved\",\n          content=\"The analyst declined the bulk quarantine, or the approval prompt timed out. No containment was performed. Follow up manually if the breach is confirmed.\",\n          note_type=\"general\",\n      )\n\n",
+                    "warnings": {},
+                    "x": 1580,
+                    "y": 1972
+                },
+                "12": {
+                    "data": {
+                        "action": "add to static group",
+                        "actionType": "contain",
+                        "advanced": {
+                            "customName": "quarantine add group",
+                            "customNameId": 0,
+                            "description": "Adds each device to the computer or mobile quarantine group.",
+                            "join": [],
+                            "note": "Adds each device to the computer or mobile quarantine group."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 12,
+                        "functionName": "quarantine_add_group",
+                        "id": "12",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "resolve_devices:action_result.data.*.id",
+                            "device_type": "resolve_devices:action_result.data.*.type",
+                            "group_id": "<your-computer-quarantine-group>"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            },
+                            {
+                                "data_type": "string",
+                                "field": "group_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "12",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1920,
+                    "y": 1444
+                },
+                "13": {
+                    "data": {
+                        "action": "lock device",
+                        "actionType": "contain",
+                        "advanced": {
+                            "customName": "quarantine lock",
+                            "customNameId": 0,
+                            "description": "Locks each device.",
+                            "join": [],
+                            "note": "Locks each device."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 13,
+                        "functionName": "quarantine_lock",
+                        "id": "13",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "resolve_devices:action_result.data.*.id",
+                            "device_type": "resolve_devices:action_result.data.*.type",
+                            "message": "<your-return-message>",
+                            "phone_number": "<your-callback-number>",
+                            "pin": "<your-6-digit-pin>"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "13",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1920,
+                    "y": 1620
+                },
+                "14": {
+                    "data": {
+                        "action": "send blank push",
+                        "actionType": "contain",
+                        "advanced": {
+                            "customName": "quarantine push",
+                            "customNameId": 0,
+                            "description": "Sends a blank push to each device so it checks in.",
+                            "join": [],
+                            "note": "Sends a blank push to each device so it checks in."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 14,
+                        "functionName": "quarantine_push",
+                        "id": "14",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "resolve_devices:action_result.data.*.id",
+                            "device_type": "resolve_devices:action_result.data.*.type"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "14",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1920,
+                    "y": 1796
+                },
+                "15": {
+                    "data": {
+                        "advanced": {
+                            "customName": "report results",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds a note with the actual result of every action for every device.",
+                            "join": [],
+                            "note": "This block uses custom code. Adds a note with the actual result of every action for every device."
+                        },
+                        "functionId": 15,
+                        "functionName": "report_results",
+                        "id": "15",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "15",
+                    "type": "code",
+                    "userCode": "\n    # Build results from REAL per-action statuses (never report a failed contain as success).\n    # Full logic in the .py source of truth.\n    phantom.add_note(\n          container=container,\n          title=\"IdP breach - bulk quarantine results\",\n          content=\"Per-action success/failure counts for add-to-group, lock, and blank push.\",\n          note_type=\"general\",\n      )\n\n",
+                    "warnings": {},
+                    "x": 1920,
+                    "y": 1972
+                },
+                "2": {
+                    "data": {
+                        "action": "get device by username",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "resolve devices",
+                            "customNameId": 0,
+                            "description": "Looks up every Jamf device for the usernames in the event artifacts.",
+                            "join": [],
+                            "note": "Looks up every Jamf device for the usernames in the event artifacts."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 2,
+                        "functionName": "resolve_devices",
+                        "id": "2",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "username": "artifact:*.cef.sourceUserName"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "username"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "2",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1410,
+                    "y": 348
+                },
+                "3": {
+                    "data": {
+                        "advanced": {
+                            "customName": "devices found",
+                            "customNameId": 0,
+                            "description": "Continues only if the lookup succeeded and returned at least one device.",
+                            "join": [],
+                            "note": "Continues only if the lookup succeeded and returned at least one device."
+                        },
+                        "conditions": [
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_3_0",
+                                        "op": "==",
+                                        "param": "resolve_devices:action_result.status",
+                                        "value": "success"
+                                    },
+                                    {
+                                        "comparisonKey": "comparison_key_3_1",
+                                        "op": "!=",
+                                        "param": "resolve_devices:action_result.data.*.id",
+                                        "value": ""
+                                    }
+                                ],
+                                "conditionIndex": 0,
+                                "conditionKey": "condition_key_3_if",
+                                "customName": "found",
+                                "logic": "and",
+                                "type": "if"
+                            },
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_3_else",
+                                        "op": "==",
+                                        "param": "",
+                                        "value": ""
+                                    }
+                                ],
+                                "conditionIndex": 1,
+                                "conditionKey": "condition_key_3_else",
+                                "customName": "not found",
+                                "logic": "and",
+                                "type": "else"
+                            }
+                        ],
+                        "functionId": 3,
+                        "functionName": "devices_found",
+                        "id": "3",
+                        "type": "decision"
+                    },
+                    "errors": {},
+                    "id": "3",
+                    "type": "decision",
+                    "warnings": {},
+                    "x": 1490,
+                    "y": 524
+                },
+                "4": {
+                    "data": {
+                        "advanced": {
+                            "customName": "note no devices",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds a note when no Jamf devices were found for the usernames.",
+                            "join": [],
+                            "note": "This block uses custom code. Adds a note when no Jamf devices were found for the usernames."
+                        },
+                        "functionId": 4,
+                        "functionName": "note_no_devices",
+                        "id": "4",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "4",
+                    "type": "code",
+                    "userCode": "\n    phantom.add_note(\n          container=container,\n          title=\"IdP breach - no devices resolved\",\n          content=\"No Jamf devices resolved for the affected username(s), or the lookup failed. No containment was attempted. Check the usernames, and that the Jamf Account integration has the devices:read capability, then re-run.\",\n          note_type=\"general\",\n      )\n\n",
+                    "warnings": {},
+                    "x": 900,
+                    "y": 1972
+                },
+                "5": {
+                    "data": {
+                        "action": "get compliance status",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "check compliance",
+                            "customNameId": 0,
+                            "description": "Gets each device's compliance status from Jamf Pro for the preview.",
+                            "join": [],
+                            "note": "Gets each device's compliance status from Jamf Pro for the preview."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 5,
+                        "functionName": "check_compliance",
+                        "id": "5",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "resolve_devices:action_result.data.*.id",
+                            "device_type": "resolve_devices:action_result.data.*.type"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "5",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1580,
+                    "y": 704
+                },
+                "6": {
+                    "data": {
+                        "advanced": {
+                            "customName": "build quarantine preview",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Posts the full list of devices to quarantine as a note, or stops with a note if there are more than the batch limit.",
+                            "join": [],
+                            "note": "This block uses custom code. Posts the full list of devices to quarantine as a note, or stops with a note if there are more than the batch limit."
+                        },
+                        "functionId": 6,
+                        "functionName": "build_quarantine_preview",
+                        "id": "6",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "6",
+                    "type": "code",
+                    "userCode": "\n    # Post a dry-run note listing every device (scope disclosure) and enforce the AGGREGATE\n    # batch cap (count > MAX_DEVICES -> note_batch_too_large, else -> approve). Full logic in the\n    # .py source of truth.\n    phantom.add_note(\n          container=container,\n          title=\"IdP breach - proposed quarantine (review before approving)\",\n          content=\"Lists every resolved device + compliance; a Yes quarantines ALL listed. Aborts if over the batch cap.\",\n          note_type=\"general\",\n      )\n\n",
+                    "warnings": {},
+                    "x": 1580,
+                    "y": 880
+                },
+                "8": {
+                    "data": {
+                        "advanced": {
+                            "customName": "note batch too large",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds a note and stops when more devices were found than the batch limit (25 by default).",
+                            "join": [],
+                            "note": "This block uses custom code. Adds a note and stops when more devices were found than the batch limit (25 by default)."
+                        },
+                        "functionId": 8,
+                        "functionName": "note_batch_too_large",
+                        "id": "8",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "8",
+                    "type": "code",
+                    "userCode": "\n    phantom.add_note(\n          container=container,\n          title=\"IdP breach - batch too large, aborted\",\n          content=\"The affected device set exceeds the batch-size cap (MAX_DEVICES). Bulk quarantine was ABORTED and no containment was attempted, to prevent a runaway mass action. Re-scope the set, or raise the cap deliberately after review.\",\n          note_type=\"general\",\n      )\n\n",
+                    "warnings": {},
+                    "x": 1240,
+                    "y": 1972
+                },
+                "9": {
+                    "data": {
+                        "advanced": {
+                            "customName": "approve bulk quarantine",
+                            "customNameId": 0,
+                            "description": "Asks an analyst to approve quarantining every device in the list with one approval. Times out after 30 minutes.",
+                            "join": [],
+                            "note": "Asks an analyst to approve quarantining every device in the list with one approval. Times out after 30 minutes."
+                        },
+                        "approver": {
+                            "type": "role",
+                            "value": "<your-security-analyst-role>"
+                        },
+                        "functionId": 9,
+                        "functionName": "approve_bulk_quarantine",
+                        "id": "9",
+                        "message": "IdP breach response. This will QUARANTINE (add to group + lock + blank push) ALL devices listed in the case note titled \"IdP breach - proposed quarantine (review before approving)\" - read it for the exact device list and account reconciliation. Bulk wipe is NOT part of this action. Approve bulk quarantine?",
+                        "parameters": [],
+                        "responseTime": 30,
+                        "responses": [
+                            {
+                                "required": true,
+                                "responseOptions": [
+                                    "Yes",
+                                    "No"
+                                ],
+                                "responsePrompt": "Approve bulk quarantine of ALL listed devices?",
+                                "responseType": "yes/no"
+                            }
+                        ],
+                        "type": "prompt"
+                    },
+                    "errors": {},
+                    "id": "9",
+                    "type": "prompt",
+                    "warnings": {},
+                    "x": 1750,
+                    "y": 1072
+                }
+            },
+            "notes": "Inputs: usernames (artifact cef.sourceUserName)\nInteractions: Jamf Pro\nActions: get device by username, get compliance status, add to static group, lock device, send blank push\nOutputs: notes on the event\nBefore use: a Jamf Pro asset named jamf_pro (or change the asset on every action block); replace <your-security-analyst-role> on the approval prompt, <your-computer-quarantine-group> and <your-mobile-quarantine-group>, the lock PIN <your-6-digit-pin>, <your-return-message> and <your-callback-number>. The batch limit is MAX_DEVICES (25) in the preview block."
+        },
+        "input_spec": null,
+        "output_spec": null,
+        "playbook_trigger": "artifact_created",
+        "playbook_type": "automation",
+        "python_version": "3.13",
+        "schema": "5.0.24",
+        "version": "8.5.0.248"
+    },
+    "create_time": "2026-11-27T13:39:07.662251+00:00",
+    "draft_mode": false,
+    "labels": [
+        "*"
+    ],
+    "tags": []
+}
