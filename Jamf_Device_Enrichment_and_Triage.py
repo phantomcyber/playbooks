@@ -109,7 +109,7 @@ def run_device_enrichment(action=None, success=None, container=None, results=Non
     phantom.debug("run_device_enrichment() called")
 
     ################################################################################
-    # Runs the Jamf - Device Enrichment (Input) playbook on the devices found.
+    # Runs the Jamf_Device_Enrichment_Input playbook on the devices found.
     ################################################################################
 
     find_devices_by_username_result_data = phantom.collect2(container=container, datapath=["find_devices_by_username:action_result.data.*.id","find_devices_by_username:action_result.data.*.type"], action_results=results)
@@ -132,8 +132,8 @@ def run_device_enrichment(action=None, success=None, container=None, results=Non
     ## Custom Code End
     ################################################################################
 
-    # call playbook "jamf-soar-playbooks/Jamf - Device Enrichment (Input)", returns the playbook_run_id
-    playbook_run_id = phantom.playbook("jamf-soar-playbooks/Jamf - Device Enrichment (Input)", container=container, name="run_device_enrichment", callback=note_enrichment_summary, inputs=inputs)
+    # call playbook "jamf-soar-playbooks/Jamf_Device_Enrichment_Input", returns the playbook_run_id
+    playbook_run_id = phantom.playbook("jamf-soar-playbooks/Jamf_Device_Enrichment_Input", container=container, name="run_device_enrichment", callback=note_enrichment_summary, inputs=inputs)
 
     return
 
