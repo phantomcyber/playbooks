@@ -1,0 +1,361 @@
+{
+    "blockly": false,
+    "blockly_xml": "<xml></xml>",
+    "category": "Uncategorized",
+    "coa": {
+        "data": {
+            "description": "Accepts a username from the event, finds the user's devices in Jamf, runs the Device Enrichment (Input) playbook on them and adds the resulting summary to the case as a note. Read-only; no changes are made to any device.",
+            "edges": [
+                {
+                    "id": "port_0_to_port_3",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "3",
+                    "targetPort": "3_in"
+                },
+                {
+                    "id": "port_13_to_port_1",
+                    "sourceNode": "13",
+                    "sourcePort": "13_out",
+                    "targetNode": "1",
+                    "targetPort": "1_in"
+                },
+                {
+                    "id": "port_14_to_port_13",
+                    "sourceNode": "14",
+                    "sourcePort": "14_out",
+                    "targetNode": "13",
+                    "targetPort": "13_in"
+                },
+                {
+                    "id": "port_3_to_port_15",
+                    "sourceNode": "3",
+                    "sourcePort": "3_out",
+                    "targetNode": "15",
+                    "targetPort": "15_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_0",
+                            "index": 0
+                        }
+                    ],
+                    "id": "port_15_to_port_14",
+                    "sourceNode": "15",
+                    "sourcePort": "15_out",
+                    "targetNode": "14",
+                    "targetPort": "14_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_748ed82d-94f2-4b45-a931-836a03d5f5a6",
+                            "index": 1
+                        }
+                    ],
+                    "id": "port_15_to_port_16",
+                    "sourceNode": "15",
+                    "sourcePort": "15_out",
+                    "targetNode": "16",
+                    "targetPort": "16_in"
+                },
+                {
+                    "id": "port_16_to_port_1",
+                    "sourceNode": "16",
+                    "sourcePort": "16_out",
+                    "targetNode": "1",
+                    "targetPort": "1_in"
+                }
+            ],
+            "hash": "ba5ab1d322a21ff58e1fbea8e12530714c84e97b",
+            "nodes": {
+                "0": {
+                    "data": {
+                        "advanced": {
+                            "join": []
+                        },
+                        "functionName": "on_start",
+                        "id": "0",
+                        "type": "start"
+                    },
+                    "errors": {},
+                    "id": "0",
+                    "type": "start",
+                    "warnings": {},
+                    "x": 1090,
+                    "y": 200
+                },
+                "1": {
+                    "data": {
+                        "advanced": {
+                            "join": []
+                        },
+                        "functionName": "on_finish",
+                        "id": "1",
+                        "type": "end"
+                    },
+                    "errors": {},
+                    "id": "1",
+                    "type": "end",
+                    "warnings": {},
+                    "x": 1090,
+                    "y": 1072
+                },
+                "13": {
+                    "data": {
+                        "advanced": {
+                            "customName": "note enrichment summary",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds the enrichment summary returned by the sub-playbook to the event as a note.",
+                            "join": [],
+                            "note": "This block uses custom code. Adds the enrichment summary returned by the sub-playbook to the event as a note."
+                        },
+                        "functionId": 1,
+                        "functionName": "note_enrichment_summary",
+                        "id": "13",
+                        "inputParameters": [
+                            "run_device_enrichment:playbook_output:enrichment_summary",
+                            "container:id"
+                        ],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "13",
+                    "type": "code",
+                    "userCode": "\n     # flatten whatever nesting collect2 produced into one clean string\n    def _flat(x):\n        out = []\n        if isinstance(x, (list, tuple)):\n            for i in x:\n                out.extend(_flat(i))\n        elif x not in (None, \"\"):\n            out.append(str(x))\n        return out\n\n    text = \"\\n\".join(_flat(run_device_enrichment_output_enrichment_summary))\n\n    phantom.add_note(\n        container=container,\n        note_type=\"general\",\n        title=\"Jamf Device Enrichment and Triage\",\n        content=text,\n        note_format=\"markdown\",\n    )\n\n",
+                    "warnings": {},
+                    "x": 900,
+                    "y": 896
+                },
+                "14": {
+                    "data": {
+                        "advanced": {
+                            "customName": "run device enrichment",
+                            "customNameId": 0,
+                            "description": "Runs the Jamf_Device_Enrichment_Input playbook on the devices found.",
+                            "join": [],
+                            "note": "Runs the Jamf_Device_Enrichment_Input playbook on the devices found."
+                        },
+                        "functionId": 1,
+                        "functionName": "run_device_enrichment",
+                        "id": "14",
+                        "inputs": {
+                            "device_id": {
+                                "datapaths": [
+                                    "find_devices_by_username:action_result.data.*.id"
+                                ],
+                                "deduplicate": false
+                            },
+                            "device_type": {
+                                "datapaths": [
+                                    "find_devices_by_username:action_result.data.*.type"
+                                ],
+                                "deduplicate": false
+                            }
+                        },
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "playbookName": "Jamf_Device_Enrichment_Input",
+                        "playbookRepo": 2,
+                        "playbookRepoName": "jamf-soar-playbooks",
+                        "playbookType": "data",
+                        "synchronous": true,
+                        "type": "playbook"
+                    },
+                    "errors": {},
+                    "id": "14",
+                    "type": "playbook",
+                    "warnings": {},
+                    "x": 900,
+                    "y": 720
+                },
+                "15": {
+                    "data": {
+                        "advanced": {
+                            "customName": "devices found",
+                            "customNameId": 0,
+                            "description": "Continues only if Jamf Pro returned at least one device for the user.",
+                            "join": [],
+                            "note": "Continues only if Jamf Pro returned at least one device for the user."
+                        },
+                        "conditions": [
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_0",
+                                        "op": ">",
+                                        "param": "find_devices_by_username:action_result.summary.total",
+                                        "value": "0"
+                                    }
+                                ],
+                                "conditionIndex": 0,
+                                "conditionKey": "condition_key_0",
+                                "customName": "found",
+                                "logic": "and",
+                                "type": "if"
+                            },
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_3d8053fb-8c52-4e89-8fb7-3f5d76455ca8",
+                                        "op": "==",
+                                        "param": "",
+                                        "value": ""
+                                    }
+                                ],
+                                "conditionIndex": 1,
+                                "conditionKey": "condition_key_748ed82d-94f2-4b45-a931-836a03d5f5a6",
+                                "customName": "not found",
+                                "logic": "and",
+                                "type": "else"
+                            }
+                        ],
+                        "functionId": 1,
+                        "functionName": "devices_found",
+                        "id": "15",
+                        "type": "decision"
+                    },
+                    "errors": {},
+                    "id": "15",
+                    "type": "decision",
+                    "warnings": {},
+                    "x": 1150,
+                    "y": 540
+                },
+                "16": {
+                    "data": {
+                        "advanced": {
+                            "customName": "note no devices",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds a note when no Jamf device was found for the user.",
+                            "join": [],
+                            "note": "This block uses custom code. Adds a note when no Jamf device was found for the user."
+                        },
+                        "functionId": 2,
+                        "functionName": "note_no_devices",
+                        "id": "16",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "16",
+                    "type": "code",
+                    "userCode": "\n    rows = phantom.collect2(container=container, datapath=[\"artifact:*.cef.sourceUserName\"])\n    user = rows[0][0] if rows and rows[0] and rows[0][0] else \"unknown\"\n\n    phantom.add_note(\n        container=container,\n        note_type=\"general\",\n        title=\"Jamf Device Enrichment\",\n        content=\"No Jamf device found for user **\" + str(user) + \"** \u2014 nothing to enrich.\",\n        note_format=\"markdown\",\n    )\n\n",
+                    "warnings": {},
+                    "x": 1240,
+                    "y": 896
+                },
+                "3": {
+                    "data": {
+                        "action": "get device by username",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "find devices by username",
+                            "customNameId": 0,
+                            "description": "Looks up the user's devices in Jamf Pro by the username from the event artifact.",
+                            "join": [],
+                            "note": "Looks up the user's devices in Jamf Pro by the username from the event artifact."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "find_devices_by_username",
+                        "id": "3",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "username": "artifact:*.cef.sourceUserName"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "username"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "3",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1070,
+                    "y": 348
+                }
+            },
+            "notes": "Inputs: username (artifact cef.sourceUserName)\nInteractions: Jamf Pro\nActions: get device by username, then the Jamf_Device_Enrichment_Input playbook\nOutputs: a note on the event\nBefore use: a Jamf Pro asset named jamf_pro (or change the asset on every action block). The Jamf_Device_Enrichment_Input playbook must be in the same repository.",
+            "origin": {
+                "playbook_id": 192,
+                "playbook_name": "jamf_device_enrichment_triage",
+                "playbook_repo_id": 2,
+                "playbook_repo_name": "jamf-soar-playbooks"
+            }
+        },
+        "input_spec": null,
+        "output_spec": null,
+        "playbook_trigger": "artifact_created",
+        "playbook_type": "automation",
+        "python_version": "3.13",
+        "schema": "5.0.24",
+        "version": "8.5.0.248"
+    },
+    "create_time": "2026-11-26T16:09:17.421911+00:00",
+    "draft_mode": false,
+    "labels": [
+        "*"
+    ],
+    "tags": []
+}

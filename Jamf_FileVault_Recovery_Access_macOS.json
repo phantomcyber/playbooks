@@ -1,0 +1,872 @@
+{
+    "blockly": false,
+    "blockly_xml": "<xml></xml>",
+    "category": "Uncategorized",
+    "coa": {
+        "data": {
+            "description": "Accepts a Mac serial number from the event and retrieves its FileVault recovery key, local user accounts and compliance status, then sets a recovery lock and locks the device. An analyst must approve before the device is wiped; a decline, a timeout or a serial with no matching device only adds a note. Use to secure access to a Mac after a compromise or during offboarding.",
+            "edges": [
+                {
+                    "id": "port_0_to_port_2",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "2",
+                    "targetPort": "2_in"
+                },
+                {
+                    "id": "port_3_to_port_4",
+                    "sourceNode": "3",
+                    "sourcePort": "3_out",
+                    "targetNode": "4",
+                    "targetPort": "4_in"
+                },
+                {
+                    "id": "port_4_to_port_5",
+                    "sourceNode": "4",
+                    "sourcePort": "4_out",
+                    "targetNode": "5",
+                    "targetPort": "5_in"
+                },
+                {
+                    "id": "port_5_to_port_6",
+                    "sourceNode": "5",
+                    "sourcePort": "5_out",
+                    "targetNode": "6",
+                    "targetPort": "6_in"
+                },
+                {
+                    "id": "port_6_to_port_7",
+                    "sourceNode": "6",
+                    "sourcePort": "6_out",
+                    "targetNode": "7",
+                    "targetPort": "7_in"
+                },
+                {
+                    "id": "port_9_to_port_10",
+                    "sourceNode": "9",
+                    "sourcePort": "9_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "id": "port_11_to_port_1",
+                    "sourceNode": "11",
+                    "sourcePort": "11_out",
+                    "targetNode": "1",
+                    "targetPort": "1_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_0",
+                            "index": 0
+                        }
+                    ],
+                    "id": "port_10_to_port_11",
+                    "sourceNode": "10",
+                    "sourcePort": "10_out",
+                    "targetNode": "11",
+                    "targetPort": "11_in"
+                },
+                {
+                    "id": "port_7_to_port_14",
+                    "sourceNode": "7",
+                    "sourcePort": "7_out",
+                    "targetNode": "14",
+                    "targetPort": "14_in"
+                },
+                {
+                    "id": "port_14_to_port_9",
+                    "sourceNode": "14",
+                    "sourcePort": "14_out",
+                    "targetNode": "9",
+                    "targetPort": "9_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_be617d04-b7a6-4d2e-be7d-6870550b7e2a",
+                            "index": 1
+                        }
+                    ],
+                    "id": "port_10_to_port_15",
+                    "sourceNode": "10",
+                    "sourcePort": "10_out",
+                    "targetNode": "15",
+                    "targetPort": "15_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_0",
+                            "index": 0
+                        }
+                    ],
+                    "id": "port_16_to_port_3",
+                    "sourceNode": "16",
+                    "sourcePort": "16_out",
+                    "targetNode": "3",
+                    "targetPort": "3_in"
+                },
+                {
+                    "id": "port_2_to_port_16",
+                    "sourceNode": "2",
+                    "sourcePort": "2_out",
+                    "targetNode": "16",
+                    "targetPort": "16_in"
+                },
+                {
+                    "conditions": [
+                        {
+                            "conditionKey": "condition_key_eb33a61b-f000-4778-8edb-4566220734f0",
+                            "index": 1
+                        }
+                    ],
+                    "id": "port_16_to_port_17",
+                    "sourceNode": "16",
+                    "sourcePort": "16_out",
+                    "targetNode": "17",
+                    "targetPort": "17_in"
+                }
+            ],
+            "hash": "88d29f4f89b2544106db9437fb0f33b3fb98ae26",
+            "nodes": {
+                "0": {
+                    "data": {
+                        "advanced": {
+                            "join": []
+                        },
+                        "functionName": "on_start",
+                        "id": "0",
+                        "type": "start"
+                    },
+                    "errors": {},
+                    "id": "0",
+                    "type": "start",
+                    "warnings": {},
+                    "x": 1260,
+                    "y": 200
+                },
+                "1": {
+                    "data": {
+                        "advanced": {
+                            "join": []
+                        },
+                        "functionName": "on_finish",
+                        "id": "1",
+                        "type": "end"
+                    },
+                    "errors": {},
+                    "id": "1",
+                    "type": "end",
+                    "warnings": {},
+                    "x": 900,
+                    "y": 1740
+                },
+                "10": {
+                    "data": {
+                        "advanced": {
+                            "customName": "wipe approved",
+                            "customNameId": 0,
+                            "description": "Wipes the Mac only if the analyst answered Yes. ",
+                            "join": [],
+                            "note": "Wipes the Mac only if the analyst answered Yes. "
+                        },
+                        "conditions": [
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_0",
+                                        "op": "==",
+                                        "param": "approve_wipe:action_result.summary.responses.0",
+                                        "value": "Yes"
+                                    }
+                                ],
+                                "conditionIndex": 0,
+                                "conditionKey": "condition_key_0",
+                                "customName": "approved",
+                                "logic": "and",
+                                "type": "if"
+                            },
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_3b2c5013-0aa2-49ba-bcba-ce274983b71e",
+                                        "op": "==",
+                                        "param": "",
+                                        "value": ""
+                                    }
+                                ],
+                                "conditionIndex": 1,
+                                "conditionKey": "condition_key_be617d04-b7a6-4d2e-be7d-6870550b7e2a",
+                                "customName": "not approved",
+                                "logic": "and",
+                                "type": "else"
+                            }
+                        ],
+                        "functionId": 1,
+                        "functionName": "wipe_approved",
+                        "id": "10",
+                        "type": "decision"
+                    },
+                    "errors": {},
+                    "id": "10",
+                    "type": "decision",
+                    "warnings": {},
+                    "x": 1160,
+                    "y": 1440
+                },
+                "11": {
+                    "data": {
+                        "action": "wipe device",
+                        "actionType": "contain",
+                        "advanced": {
+                            "customName": "wipe mac",
+                            "customNameId": 0,
+                            "description": "Erases the Mac. Runs only after analyst approval. ",
+                            "join": [],
+                            "note": "Erases the Mac. Runs only after analyst approval. "
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "wipe_mac",
+                        "id": "11",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "confirm": "find_mac_by_serial:action_result.data.*.id",
+                            "device_id": "find_mac_by_serial:action_result.data.*.id",
+                            "device_type": "computer"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "confirm"
+                            },
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "11",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 880,
+                    "y": 1600
+                },
+                "14": {
+                    "data": {
+                        "advanced": {
+                            "customName": "note step outcomes",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds a note with the result of each step, including whether the FileVault key was retrieved, but never the key itself. ",
+                            "join": [],
+                            "note": "This block uses custom code. Adds a note with the result of each step, including whether the FileVault key was retrieved, but never the key itself. "
+                        },
+                        "functionId": 1,
+                        "functionName": "note_step_outcomes",
+                        "id": "14",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "14",
+                    "type": "code",
+                    "userCode": "\n    fv = phantom.collect2(container=container, datapath=[\"get_filevault_key:action_result.status\", \"get_filevault_key:action_result.summary.key_present\"], action_results=results)\n    rl = phantom.collect2(container=container, datapath=[\"set_recovery_lock:action_result.status\"], action_results=results)\n    lk = phantom.collect2(container=container, datapath=[\"lock_mac:action_result.status\"], action_results=results)\n    cs = phantom.collect2(container=container, datapath=[\"get_compliance_status:action_result.status\", \"get_compliance_status:action_result.data.*.compliance_state\"], action_results=results)\n    lu = phantom.collect2(container=container, datapath=[\"get_local_accounts:action_result.status\", \"get_local_accounts:action_result.summary.total\"], action_results=results)\n\n    fv_status = fv[0][0] if fv else None\n    key_present = fv[0][1] if fv and len(fv[0]) > 1 else None\n    rl_status = rl[0][0] if rl else None\n    lock_status = lk[0][0] if lk else None\n    cs_status = cs[0][0] if cs else None\n    cs_state = cs[0][1] if cs and len(cs[0]) > 1 else None\n    lu_status = lu[0][0] if lu else None\n    lu_total = lu[0][1] if lu and len(lu[0]) > 1 else None\n       \n    lines = []\n    if fv_status != \"success\" or key_present not in (True, \"True\", \"true\"):\n         lines.append(\"WARNING: a FileVault recovery key was NOT obtained (retrieval: {}, key escrowed: {}). Do NOT approve the wipe if the disk contents are still needed.\".format(fv_status, key_present))\n    if rl_status != \"success\" or lock_status != \"success\":\n         lines.append(\"WARNING: securing the device did not fully succeed (set recovery lock: {}, lock device: {}). Review before approving the wipe.\".format(rl_status, lock_status))\n\n    lines.append(\"FileVault recovery access - step outcomes:\")\n    lines.append(\"- FileVault recovery key retrieval: {} (key escrowed in Jamf: {})\".format(fv_status, key_present))\n    lines.append(\"- Compliance status: {} ({})\".format(cs_status, cs_state))\n    lines.append(\"- Local user accounts: {} (count: {})\".format(lu_status, lu_total))\n    lines.append(\"- Set recovery lock (queued): {}\".format(rl_status))\n    lines.append(\"- Lock device (queued): {}\".format(lock_status))\n    lines.append(\"The FileVault recovery key is sensitive and is intentionally NOT included here.\")\n    lines.append(\"TODO: replace this note with a notification to a restricted security channel.\")\n      \n    phantom.add_note(container=container, title=\"FileVault recovery access - step outcomes\", content=\"\\n\".join(lines), note_type=\"general\")\n\n\n",
+                    "warnings": {},
+                    "x": 1080,
+                    "y": 1160
+                },
+                "15": {
+                    "data": {
+                        "advanced": {
+                            "customName": "note wipe not approved",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds a note saying the wipe was declined or the prompt timed out. ",
+                            "join": [],
+                            "note": "This block uses custom code. Adds a note saying the wipe was declined or the prompt timed out. "
+                        },
+                        "functionId": 2,
+                        "functionName": "note_wipe_not_approved",
+                        "id": "15",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "15",
+                    "type": "code",
+                    "userCode": "\n    resp = phantom.collect2(container=container, datapath=[\"approve_wipe:action_result.summary.responses.0\"], action_results=results)\n    answer = resp[0][0] if resp and resp[0] else None\n\n    if answer in (None, \"\"):\n        title = \"FileVault recovery - wipe prompt timed out\"\n        content = (\"The wipe approval prompt timed out with no response (treated as no-wipe). \"\n                     \"The device remains contained (recovery lock + device lock queued); no erase was performed. \"\n                     \"Re-run if a wipe is still required.\")\n    else:\n          title = \"FileVault recovery - wipe denied\"\n          content = (\"The analyst declined the wipe at the approval prompt. \"\n                     \"The device remains contained (recovery lock + device lock queued); no erase was performed.\")\n\n    phantom.add_note(container=container, title=title, content=content, note_type=\"general\")\n\n",
+                    "warnings": {},
+                    "x": 1240,
+                    "y": 1600
+                },
+                "16": {
+                    "data": {
+                        "advanced": {
+                            "customName": "device found",
+                            "customNameId": 0,
+                            "description": "Continues only if Jamf Pro returned a matching device.",
+                            "join": [],
+                            "note": "Continues only if Jamf Pro returned a matching device."
+                        },
+                        "conditions": [
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_0",
+                                        "op": "!=",
+                                        "param": "find_mac_by_serial:action_result.data.*.id",
+                                        "value": ""
+                                    }
+                                ],
+                                "conditionIndex": 0,
+                                "conditionKey": "condition_key_0",
+                                "customName": "found",
+                                "logic": "and",
+                                "type": "if"
+                            },
+                            {
+                                "comparisons": [
+                                    {
+                                        "comparisonKey": "comparison_key_162bd076-c8ab-4dce-945e-3779aeb253cb",
+                                        "op": "==",
+                                        "param": "",
+                                        "value": ""
+                                    }
+                                ],
+                                "conditionIndex": 1,
+                                "conditionKey": "condition_key_eb33a61b-f000-4778-8edb-4566220734f0",
+                                "customName": "not found",
+                                "logic": "and",
+                                "type": "else"
+                            }
+                        ],
+                        "functionId": 2,
+                        "functionName": "device_found",
+                        "id": "16",
+                        "type": "decision"
+                    },
+                    "errors": {},
+                    "id": "16",
+                    "type": "decision",
+                    "warnings": {},
+                    "x": 1320,
+                    "y": 400
+                },
+                "17": {
+                    "data": {
+                        "advanced": {
+                            "customName": "note no device",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Adds a note when no device matched the serial or the lookup failed.",
+                            "join": [],
+                            "note": "This block uses custom code. Adds a note when no device matched the serial or the lookup failed."
+                        },
+                        "functionId": 3,
+                        "functionName": "note_no_device",
+                        "id": "17",
+                        "inputParameters": [],
+                        "outputVariables": [],
+                        "type": "code"
+                    },
+                    "errors": {},
+                    "id": "17",
+                    "type": "code",
+                    "userCode": "\n    \n    rows = phantom.collect2(container=container, datapath=[\"find_mac_by_serial:action_result.status\"], action_results=results)\n    lookup_status = rows[0][0] if rows and rows[0] else None\n\n    if lookup_status == \"success\":\n        title = \"FileVault recovery - no device matched\"\n        content = (\"No Jamf device matched the provided serial number. \"\n                     \"No actions were taken. Verify the serial is correct and re-run.\")\n    else:\n          title = \"FileVault recovery - device lookup FAILED\"\n          content = (\"The 'get device by serial' lookup did not succeed (status: {}). \"\n                     \"No device was resolved and no actions were taken. This usually means a \"\n                     \"Jamf asset / credential / privilege problem, NOT a wrong serial - check \"\n                     \"the asset config and API role, then re-run.\".format(lookup_status))\n\n    phantom.add_note(container=container, title=title, content=content, note_type=\"general\")\n\n\n",
+                    "warnings": {},
+                    "x": 1420,
+                    "y": 560
+                },
+                "2": {
+                    "data": {
+                        "action": "get device by serial",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "find mac by serial",
+                            "customNameId": 0,
+                            "description": " Looks up the Mac in Jamf Pro by the serial number from the event artifact.",
+                            "join": [],
+                            "note": " Looks up the Mac in Jamf Pro by the serial number from the event artifact."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "find_mac_by_serial",
+                        "id": "2",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "serial_number": "artifact:*.cef.serialNumber"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "serial_number"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "2",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1240,
+                    "y": 300
+                },
+                "3": {
+                    "data": {
+                        "action": "get filevault recovery key",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get filevault key",
+                            "customNameId": 0,
+                            "description": "Retrieves the Mac's escrowed FileVault personal recovery key. The key is sensitive and is never written to a note.",
+                            "join": [],
+                            "note": "Retrieves the Mac's escrowed FileVault personal recovery key. The key is sensitive and is never written to a note."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_filevault_key",
+                        "id": "3",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "find_mac_by_serial:action_result.data.*.id"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "3",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1080,
+                    "y": 560
+                },
+                "4": {
+                    "data": {
+                        "action": "get local user accounts",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get local accounts",
+                            "customNameId": 0,
+                            "description": "Lists the Mac's local user accounts for the analyst.",
+                            "join": [],
+                            "note": "Lists the Mac's local user accounts for the analyst."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_local_accounts",
+                        "id": "4",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "find_mac_by_serial:action_result.data.*.id"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "4",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1080,
+                    "y": 680
+                },
+                "5": {
+                    "data": {
+                        "action": "get compliance status",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get compliance status",
+                            "customNameId": 0,
+                            "description": "Gets the Mac's compliance status from Jamf Pro for the analyst. ",
+                            "join": [],
+                            "note": "Gets the Mac's compliance status from Jamf Pro for the analyst. "
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_compliance_status",
+                        "id": "5",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "get_local_accounts:action_result.parameter.device_id",
+                            "device_type": "computer"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "5",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1080,
+                    "y": 800
+                },
+                "6": {
+                    "data": {
+                        "action": "set recovery lock",
+                        "actionType": "contain",
+                        "advanced": {
+                            "customName": "set recovery lock",
+                            "customNameId": 0,
+                            "description": "Sets a recovery lock so the Mac can't be started from recovery without the password. ",
+                            "join": [],
+                            "note": "Sets a recovery lock so the Mac can't be started from recovery without the password. "
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "set_recovery_lock",
+                        "id": "6",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "find_mac_by_serial:action_result.data.*.id",
+                            "device_type": "computer",
+                            "operation": "set",
+                            "password": "<your-recovery-lock-password>"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "6",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1080,
+                    "y": 920
+                },
+                "7": {
+                    "data": {
+                        "action": "lock device",
+                        "actionType": "contain",
+                        "advanced": {
+                            "customName": "lock mac",
+                            "customNameId": 0,
+                            "description": "Locks the Mac with the lock-screen message and PIN.",
+                            "join": [],
+                            "note": "Locks the Mac with the lock-screen message and PIN."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "lock_mac",
+                        "id": "7",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "find_mac_by_serial:action_result.data.*.id",
+                            "device_type": "computer",
+                            "message": "<your-lock-screen-message>",
+                            "phone_number": "<your-support-phone>",
+                            "pin": "000000"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "7",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 1080,
+                    "y": 1040
+                },
+                "9": {
+                    "data": {
+                        "advanced": {
+                            "customName": "approve wipe",
+                            "customNameId": 0,
+                            "description": "Asks an analyst to approve wiping the Mac. Times out after 30 minutes.",
+                            "join": [],
+                            "note": "Asks an analyst to approve wiping the Mac. Times out after 30 minutes."
+                        },
+                        "approver": {
+                            "type": "role",
+                            "value": "<security-analyst-role>"
+                        },
+                        "functionId": 1,
+                        "functionName": "approve_wipe",
+                        "id": "9",
+                        "message": "Approve device WIPE? This permanently ERASES the Mac and is IRREVERSIBLE.\n- FileVault recovery key escrowed in Jamf: {0}\n  - Set recovery lock queued: {1}\n  - Lock device queued: {2}",
+                        "parameters": [
+                            "get_filevault_key:action_result.summary.key_present",
+                            "set_recovery_lock:action_result.status",
+                            "lock_mac:action_result.status"
+                        ],
+                        "responseTime": 30,
+                        "responses": [
+                            {
+                                "required": true,
+                                "responseOptions": [
+                                    "Yes",
+                                    "No"
+                                ],
+                                "responsePrompt": "Proceed with wipe?",
+                                "responseType": "yes/no"
+                            }
+                        ],
+                        "type": "prompt"
+                    },
+                    "errors": {},
+                    "id": "9",
+                    "type": "prompt",
+                    "warnings": {},
+                    "x": 1080,
+                    "y": 1280
+                }
+            },
+            "notes": "Inputs: Mac serial number (artifact cef.serialNumber)\nInteractions: Jamf Pro\nActions: get device by serial, get filevault recovery key, get local user accounts, get compliance status, set recovery lock, lock device, wipe device (after analyst approval)\nOutputs: notes on the event (the FileVault recovery key itself is never written to a note)\nBefore use: a Jamf Pro asset named jamf_pro (or change the asset on every action block); replace <security-analyst-role> on the approval prompt; <your-recovery-lock-password> (prefer a secret); <your-lock-screen-message> and <your-support-phone>; the lock PIN 000000 with your own 6-digit PIN. The code_1 notify step adds a note; replace it with a restricted-channel notifier if you need one.",
+            "origin": {
+                "playbook_id": 182,
+                "playbook_name": "Jamf - FileVault Recovery Access (macOS)",
+                "playbook_repo_id": 12,
+                "playbook_repo_name": "jamf-soar-playbooks"
+            }
+        },
+        "input_spec": null,
+        "output_spec": null,
+        "playbook_trigger": "artifact_created",
+        "playbook_type": "automation",
+        "python_version": "3.13",
+        "schema": "5.0.24",
+        "version": "8.5.0.248"
+    },
+    "create_time": "2026-11-26T09:08:00.048397+00:00",
+    "draft_mode": false,
+    "labels": [
+        "*"
+    ],
+    "tags": []
+}

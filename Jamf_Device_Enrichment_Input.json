@@ -1,0 +1,678 @@
+{
+    "blockly": false,
+    "blockly_xml": "<xml></xml>",
+    "category": "Uncategorized",
+    "coa": {
+        "data": {
+            "description": "Accepts paired lists of Jamf device IDs and device types and collects device details, compliance status, group membership, installed applications, configuration profiles, local accounts and extension attributes. Returns a formatted enrichment summary as output. Read-only; no changes are made to the device.",
+            "edges": [
+                {
+                    "id": "port_0_to_port_2",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "2",
+                    "targetPort": "2_in"
+                },
+                {
+                    "id": "port_0_to_port_6",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "6",
+                    "targetPort": "6_in"
+                },
+                {
+                    "id": "port_0_to_port_8",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "8",
+                    "targetPort": "8_in"
+                },
+                {
+                    "id": "port_0_to_port_3",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "3",
+                    "targetPort": "3_in"
+                },
+                {
+                    "id": "port_0_to_port_4",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "4",
+                    "targetPort": "4_in"
+                },
+                {
+                    "id": "port_0_to_port_5",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "5",
+                    "targetPort": "5_in"
+                },
+                {
+                    "id": "port_2_to_port_10",
+                    "sourceNode": "2",
+                    "sourcePort": "2_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "id": "port_3_to_port_10",
+                    "sourceNode": "3",
+                    "sourcePort": "3_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "id": "port_4_to_port_10",
+                    "sourceNode": "4",
+                    "sourcePort": "4_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "id": "port_5_to_port_10",
+                    "sourceNode": "5",
+                    "sourcePort": "5_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "id": "port_6_to_port_10",
+                    "sourceNode": "6",
+                    "sourcePort": "6_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "id": "port_7_to_port_10",
+                    "sourceNode": "7",
+                    "sourcePort": "7_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "id": "port_8_to_port_10",
+                    "sourceNode": "8",
+                    "sourcePort": "8_out",
+                    "targetNode": "10",
+                    "targetPort": "10_in"
+                },
+                {
+                    "id": "port_10_to_port_1",
+                    "sourceNode": "10",
+                    "sourcePort": "10_out",
+                    "targetNode": "1",
+                    "targetPort": "1_in"
+                },
+                {
+                    "id": "port_0_to_port_7",
+                    "sourceNode": "0",
+                    "sourcePort": "0_out",
+                    "targetNode": "7",
+                    "targetPort": "7_in"
+                }
+            ],
+            "hash": "fb15aeaf4d6c2fd4fdfd28e7259dc616ae224d46",
+            "nodes": {
+                "0": {
+                    "data": {
+                        "advanced": {
+                            "join": []
+                        },
+                        "functionName": "on_start",
+                        "id": "0",
+                        "type": "start"
+                    },
+                    "errors": {},
+                    "id": "0",
+                    "type": "start",
+                    "warnings": {},
+                    "x": 1940,
+                    "y": 200
+                },
+                "1": {
+                    "data": {
+                        "advanced": {
+                            "join": []
+                        },
+                        "functionName": "on_finish",
+                        "id": "1",
+                        "type": "end"
+                    },
+                    "errors": {},
+                    "id": "1",
+                    "type": "end",
+                    "warnings": {},
+                    "x": 1940,
+                    "y": 732
+                },
+                "10": {
+                    "data": {
+                        "advanced": {
+                            "customName": "format enrichment summary",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Formats the results of every lookup into one enrichment summary, marking any lookup that failed.",
+                            "join": [],
+                            "note": "This block uses custom code. Formats the results of every lookup into one enrichment summary, marking any lookup that failed."
+                        },
+                        "functionId": 1,
+                        "functionName": "format_enrichment_summary",
+                        "id": "10",
+                        "parameters": [],
+                        "template": "",
+                        "type": "format"
+                    },
+                    "errors": {},
+                    "id": "10",
+                    "type": "format",
+                    "userCode": "\n    ACTS = [\"get_device_details\",\"get_compliance_status\",\"get_group_membership\",\n            \"get_installed_apps\",\"get_configuration_profiles\",\n            \"get_local_accounts\",\"get_extension_attributes\"]\n\n    def _ok(action):\n        rows = phantom.collect2(container=container, datapath=[action + \":action_result.status\"])\n        vals = [str(r[0]).lower() for r in rows if r and r[0]]\n        return bool(vals) and all(v == \"success\" for v in vals)\n\n    st = {a: _ok(a) for a in ACTS}\n    FAIL = \"\u26a0\ufe0f not retrieved\"\n\n    def field(action, dp, join=False, empty=\"\u2014\"):\n        if not st[action]:\n            return FAIL\n        rows = phantom.collect2(container=container, datapath=[dp])\n        vals = [str(r[0]) for r in rows if r and r[0] not in (None, \"\")]\n        if not vals:\n            return \"none\" if join else empty\n        return \", \".join(vals) if join else vals[0]\n\n    name       = field(\"get_device_details\", \"get_device_details:action_result.data.*.general.name\")\n    serial     = field(\"get_device_details\", \"get_device_details:action_result.data.*.serial_number\")\n    user       = field(\"get_device_details\", \"get_device_details:action_result.data.*.username\")\n    compliance = field(\"get_compliance_status\", \"get_compliance_status:action_result.data.*.compliance_state\")\n    apps       = field(\"get_installed_apps\", \"get_installed_apps:action_result.summary.total\", empty=\"0\")\n    groups     = field(\"get_group_membership\", \"get_group_membership:action_result.data.*.group_name\", join=True)\n    profiles   = field(\"get_configuration_profiles\", \"get_configuration_profiles:action_result.summary.total\", empty=\"0\")\n    accounts   = field(\"get_local_accounts\", \"get_local_accounts:action_result.summary.total\", empty=\"0\")\n    extattrs   = field(\"get_extension_attributes\", \"get_extension_attributes:action_result.summary.total\", empty=\"0\")\n\n    ok = sum(st.values())\n    summary = (\n        \"## Jamf Device Enrichment \u2014 \" + name + \"\\n\\n\"\n        + \"_\" + str(ok) + \" of 7 lookups succeeded_\\n\\n\"\n        + \"- **Serial:** \" + serial + \"\\n\"\n        + \"- **User:** \" + user + \"\\n\"\n        + \"- **Compliance:** \" + compliance + \"\\n\"\n        + \"- **Group memberships:** \" + groups + \"\\n\"\n        + \"- **Installed apps:** \" + apps + \"\\n\"\n        + \"- **Configuration profiles:** \" + profiles + \"\\n\"\n        + \"- **Local user accounts:** \" + accounts + \"\\n\"\n        + \"- **Extension attributes:** \" + extattrs\n    )\n    template = summary.replace(\"{\", \"{{\").replace(\"}\", \"}}\")\n    parameters = []\n\n",
+                    "warnings": {},
+                    "x": 1920,
+                    "y": 540
+                },
+                "2": {
+                    "data": {
+                        "action": "get device",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get device details",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Gets each device's inventory details from Jamf Pro.",
+                            "join": [],
+                            "note": "This block uses custom code. Gets each device's inventory details from Jamf Pro."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_device_details",
+                        "id": "2",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "playbook_input:device_id",
+                            "device_type": "playbook_input:device_type"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "2",
+                    "type": "action",
+                    "userCode": "\n    assert len(playbook_input_device_id) == len(playbook_input_device_type), \"device_id/device_type must be paired, equal-length lists\"\n    parameters = [\n        {\"device_id\": did[0], \"device_type\": dtype[0]}\n        for did, dtype in zip(playbook_input_device_id, playbook_input_device_type)\n        if did[0] is not None\n    ]\n\n",
+                    "warnings": {},
+                    "x": 900,
+                    "y": 356
+                },
+                "3": {
+                    "data": {
+                        "action": "get installed applications",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get installed apps",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Lists the applications installed on each device.",
+                            "join": [],
+                            "note": "This block uses custom code. Lists the applications installed on each device."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_installed_apps",
+                        "id": "3",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "playbook_input:device_id",
+                            "device_type": "playbook_input:device_type"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "3",
+                    "type": "action",
+                    "userCode": "\n    assert len(playbook_input_device_id) == len(playbook_input_device_type), \"device_id/device_type must be paired, equal-length lists\"\n    parameters = [\n        {\"device_id\": did[0], \"device_type\": dtype[0]}\n        for did, dtype in zip(playbook_input_device_id, playbook_input_device_type)\n        if did[0] is not None\n    ]\n\n",
+                    "warnings": {},
+                    "x": 1240,
+                    "y": 356
+                },
+                "4": {
+                    "data": {
+                        "action": "get group membership",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get group membership",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Lists the Jamf groups each device belongs to.",
+                            "join": [],
+                            "note": "This block uses custom code. Lists the Jamf groups each device belongs to."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_group_membership",
+                        "id": "4",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "playbook_input:device_id",
+                            "device_type": "playbook_input:device_type"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "4",
+                    "type": "action",
+                    "userCode": "\n    assert len(playbook_input_device_id) == len(playbook_input_device_type), \"device_id/device_type must be paired, equal-length lists\"\n    parameters = [\n        {\"device_id\": did[0], \"device_type\": dtype[0]}\n        for did, dtype in zip(playbook_input_device_id, playbook_input_device_type)\n        if did[0] is not None\n    ]\n    \n",
+                    "warnings": {},
+                    "x": 1580,
+                    "y": 356
+                },
+                "5": {
+                    "data": {
+                        "action": "get compliance status",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get compliance status",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Gets each device's compliance status from Jamf Pro.",
+                            "join": [],
+                            "note": "This block uses custom code. Gets each device's compliance status from Jamf Pro."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_compliance_status",
+                        "id": "5",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "playbook_input:device_id",
+                            "device_type": "playbook_input:device_type"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "5",
+                    "type": "action",
+                    "userCode": "\n    assert len(playbook_input_device_id) == len(playbook_input_device_type), \"device_id/device_type must be paired, equal-length lists\"\n    parameters = [\n        {\"device_id\": did[0], \"device_type\": dtype[0]}\n        for did, dtype in zip(playbook_input_device_id, playbook_input_device_type)\n        if did[0] is not None\n    ]\n\n",
+                    "warnings": {},
+                    "x": 1920,
+                    "y": 356
+                },
+                "6": {
+                    "data": {
+                        "action": "get configuration profiles",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get configuration profiles",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Lists the configuration profiles installed on each device.",
+                            "join": [],
+                            "note": "This block uses custom code. Lists the configuration profiles installed on each device."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_configuration_profiles",
+                        "id": "6",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "playbook_input:device_id",
+                            "device_type": "playbook_input:device_type"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "6",
+                    "type": "action",
+                    "userCode": "\n    assert len(playbook_input_device_id) == len(playbook_input_device_type), \"device_id/device_type must be paired, equal-length lists\"\n    parameters = [\n        {\"device_id\": did[0], \"device_type\": dtype[0]}\n        for did, dtype in zip(playbook_input_device_id, playbook_input_device_type)\n        if did[0] is not None\n    ]\n\n",
+                    "warnings": {},
+                    "x": 2260,
+                    "y": 348
+                },
+                "7": {
+                    "data": {
+                        "action": "get local user accounts",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get local accounts",
+                            "customNameId": 0,
+                            "description": "Lists each device's local user accounts.",
+                            "join": [],
+                            "note": "Lists each device's local user accounts."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_local_accounts",
+                        "id": "7",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "playbook_input:device_id"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "7",
+                    "type": "action",
+                    "warnings": {},
+                    "x": 2600,
+                    "y": 356
+                },
+                "8": {
+                    "data": {
+                        "action": "get extension attributes",
+                        "actionType": "investigate",
+                        "advanced": {
+                            "customName": "get extension attributes",
+                            "customNameId": 0,
+                            "description": "This block uses custom code. Gets each device's extension attribute values from Jamf Pro.",
+                            "join": [],
+                            "note": "This block uses custom code. Gets each device's extension attribute values from Jamf Pro."
+                        },
+                        "connector": "Jamf Pro",
+                        "connectorConfigs": [
+                            "jamf_pro"
+                        ],
+                        "connectorId": "f3c23540-5606-4e6e-86a0-717faf0aa403",
+                        "connectorVersion": "v1",
+                        "functionId": 1,
+                        "functionName": "get_extension_attributes",
+                        "id": "8",
+                        "loop": {
+                            "conditions": [
+                                {
+                                    "comparisons": [
+                                        {
+                                            "comparisonKey": "comparison_key_0",
+                                            "op": "==",
+                                            "param": "",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "conditionIndex": 0,
+                                    "conditionKey": "condition_key_0",
+                                    "logic": "and",
+                                    "type": "if"
+                                }
+                            ],
+                            "enabled": false,
+                            "exitAfterUnit": "m",
+                            "exitAfterValue": 10,
+                            "exitConditionEnabled": false,
+                            "exitLoopAfter": 2,
+                            "pauseUnit": "m",
+                            "pauseValue": 2
+                        },
+                        "parameters": {
+                            "device_id": "playbook_input:device_id",
+                            "device_type": "playbook_input:device_type"
+                        },
+                        "requiredParameters": [
+                            {
+                                "data_type": "string",
+                                "field": "device_id"
+                            }
+                        ],
+                        "tab": "byConnector",
+                        "type": "action"
+                    },
+                    "errors": {},
+                    "id": "8",
+                    "type": "action",
+                    "userCode": "\n    assert len(playbook_input_device_id) == len(playbook_input_device_type), \"device_id/device_type must be paired, equal-length lists\"\n    parameters = [\n        {\"device_id\": did[0], \"device_type\": dtype[0]}\n        for did, dtype in zip(playbook_input_device_id, playbook_input_device_type)\n        if did[0] is not None\n    ]\n\n",
+                    "warnings": {},
+                    "x": 2940,
+                    "y": 348
+                }
+            },
+            "notes": "Inputs: device_id (jamf device id) and device_type (computer or mobile), as paired lists of equal length\nInteractions: Jamf Pro\nActions: get device, get compliance status, get group membership, get installed applications, get configuration profiles, get local user accounts, get extension attributes\nOutputs: enrichment_summary (formatted text)\nBefore use: a Jamf Pro asset named jamf_pro (or change the asset on every action block)."
+        },
+        "input_spec": [
+            {
+                "contains": [
+                    "jamf device id"
+                ],
+                "description": "contains type 'jamf device id'",
+                "name": "device_id"
+            },
+            {
+                "contains": [],
+                "description": "plain string, optional",
+                "name": "device_type"
+            }
+        ],
+        "output_spec": [
+            {
+                "contains": [],
+                "datapaths": [
+                    "format_enrichment_summary:formatted_data"
+                ],
+                "deduplicate": false,
+                "description": "",
+                "metadata": {},
+                "name": "enrichment_summary"
+            }
+        ],
+        "playbook_trigger": "artifact_created",
+        "playbook_type": "data",
+        "python_version": "3.13",
+        "schema": "5.0.24",
+        "version": "8.5.0.248"
+    },
+    "create_time": "2026-11-26T14:02:04.883634+00:00",
+    "draft_mode": false,
+    "labels": [
+        "*"
+    ],
+    "tags": [
+        "jamf",
+        "enrichment",
+        "jamf device id"
+    ]
+}
